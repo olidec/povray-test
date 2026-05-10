@@ -1,0 +1,16 @@
+{
+  "povray.outputPath": "${workspaceFolder}/renders",
+  "povray.outputFormat": "png",
+  "povray.defaultWidth": 800,
+  "povray.defaultHeight": 600,
+  "povray.openImageAfterRender": true,
+
+  "comment": "--- Update the two paths below for your OS ---",
+
+  "comment.mac-intel":    "povray.enginePath: /usr/local/bin/povray",
+  "comment.mac-silicon":  "povray.enginePath: /opt/homebrew/bin/povray",
+  "comment.windows":      "povray.enginePath: C:\\\\Program Files\\\\POV-Ray\\\\v3.7\\\\bin\\\\pvengine64.exe",
+
+  "povray.enginePath": "/usr/local/bin/povray",
+  "povray.libraryPath": "/usr/local/share/povray-3.7/include"
+}

@@ -1,0 +1,6 @@
+renders/
+*.png
+*.gif
+*.pdf
+
+.DS_Store
