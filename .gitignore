@@ -1,5 +1,7 @@
 # Rendered output — large files, regenerated on demand
 renders/
+*.png
+*.gif
 
 # macOS metadata
 .DS_Store
