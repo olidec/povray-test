@@ -58,30 +58,42 @@ def make_gif(frames: list[Path], output: Path, fps: int) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Assemble POV-Ray frames into a GIF.")
-    parser.add_argument("--scene",  default="lesson02",
+    parser.add_argument("--scene",   default="lesson02",
                         help="Scene name prefix (default: lesson02)")
-    parser.add_argument("--fps",    type=int, default=12,
+    parser.add_argument("--fps",     type=int, default=12,
                         help="Frames per second (default: 12)")
-    parser.add_argument("--out",    default=None,
-                        help="Output filename (default: renders/<scene>.gif)")
-    parser.add_argument("--renders", default="renders",
-                        help="Folder containing PNG frames (default: renders/)")
+    parser.add_argument("--out",     default=None,
+                        help="Output filename (default: <search_dir>/<scene>.gif)")
+    parser.add_argument("--renders", default="scenes",
+                        help="Folder to search for PNG frames (default: scenes/)")
     args = parser.parse_args()
 
-    renders_dir = Path(args.renders)
-    if not renders_dir.is_dir():
-        print(f"Renders folder not found: {renders_dir}")
+    primary = Path(args.renders)
+    fallback = primary / "renders"
+
+    # Find frames: try primary folder first, then primary/renders/
+    search_dir = None
+    if primary.is_dir():
+        frames = find_frames(primary, args.scene)
+        if frames:
+            search_dir = primary
+        elif fallback.is_dir():
+            frames = find_frames(fallback, args.scene)
+            if frames:
+                print(f"No frames found in {primary}/, using {fallback}/ instead.")
+                search_dir = fallback
+    else:
+        print(f"Folder not found: {primary}")
         print("Make sure POV-Ray has finished rendering before running this script.")
         sys.exit(1)
 
-    output = Path(args.out) if args.out else renders_dir / f"{args.scene}.gif"
-    frames = find_frames(renders_dir, args.scene)
-
     if not frames:
-        print(f"No PNG files matching '{args.scene}*.png' found in {renders_dir}/")
+        print(f"No PNG files matching '{args.scene}*.png' found in "
+              f"{primary}/ or {fallback}/")
         print("Run POV-Ray with lesson02.ini first to generate the frames.")
         sys.exit(1)
 
+    output = Path(args.out) if args.out else search_dir / f"{args.scene}.gif"
     make_gif(frames, output, args.fps)
 
 
