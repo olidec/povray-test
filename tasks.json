@@ -1,0 +1,31 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      // ── Render current .pov file ────────────────────────────
+      // Press Cmd+Shift+B (macOS) with a .pov file open to run this.
+      // The rendered image is saved to renders/ and opened automatically.
+      "label": "Render with POV-Ray",
+      "type": "shell",
+      "command": "${config:povray.enginePath}",
+      "args": [
+        "+I${file}",
+        "+O${config:povray.outputPath}/${fileBasenameNoExtension}.png",
+        "+W${config:povray.defaultWidth}",
+        "+H${config:povray.defaultHeight}",
+        "+L${config:povray.libraryPath}",
+        "-D"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}

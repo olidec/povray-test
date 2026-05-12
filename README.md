@@ -1,68 +1,51 @@
 # Vectors in the Real World — Ray Tracing with POV-Ray
 
-Course materials for a secondary-level lesson sequence connecting
-vector geometry to ray tracing using POV-Ray and Visual Studio Code.
+Scene files and support scripts for the *Vectors in the Real World* lesson sequence.
 
-## Getting started
-
-### 1. Clone this repository
+## Repository layout
 
 ```
-git clone https://github.com/YOUR-USERNAME/povray-vectors.git
-cd povray-vectors
+scenes/
+  lesson01.pov      Lesson 1 starting scene — three spheres
+  lesson02.pov      Lesson 2 starting scene — animation with clock
+  lesson02.ini      Animation render settings for lesson02.pov
+  lesson03.pov      Lesson 3 starting scene — materials and textures
+
+renders/            Rendered images appear here (created automatically)
+
+make_gif.py         Assembles lesson02 frames into an animated GIF
+
+.vscode/
+  settings.json     POV-Ray extension settings — update the engine path
+  tasks.json        Build task (Cmd+Shift+B renders the active .pov file)
 ```
 
-Then open the folder in VS Code:
+## Quick start
 
+1. Follow the **Setup Guide** to install POV-Ray and (macOS) configure the VS Code extension.
+2. Open this folder in VS Code.
+3. Open `scenes/lesson01.pov`.
+4. Press **Cmd+Shift+B** (macOS) or **F9** (Windows) to render.
+5. The image appears in `renders/lesson01.png` and opens automatically.
+
+## Rendering an animation (Lesson 2)
+
+```bash
+# From the terminal, inside this folder:
+povray lesson02.ini
+
+# Then assemble the frames into a GIF:
+python3 make_gif.py
 ```
-code .
-```
 
-**Important:** always open the *folder*, not an individual file.
-The VS Code settings that control where rendered images are saved
-only work when a folder is open.
-
-### 2. Follow the setup guide
-
-See [`lessons/setup.pdf`](lessons/setup.pdf) for step-by-step
-installation instructions for macOS and Windows, including how to
-configure the POV-Ray extension for VS Code.
-
-### 3. Update `.vscode/settings.json`
-
-After installing POV-Ray, edit `.vscode/settings.json` and set
-`povray.enginePath` and `povray.libraryPath` for your operating
-system. The file contains commented instructions for each platform.
-
-### 4. Start with Lesson 1
-
-Open `scenes/lesson01.pov` and follow along with
-`lessons/lesson01.pdf`.
-
-Render any `.pov` file by pressing **Ctrl+Shift+B** (Windows/Linux)
-or **Cmd+Shift+B** (macOS). The rendered image appears in the
-`renders/` folder and opens automatically.
-
-## Repository structure
-
-```
-povray-vectors/
-├── .vscode/
-│   └── settings.json       VS Code extension settings
-├── lessons/
-│   ├── setup.typ           Setup guide (source)
-│   ├── lesson01.typ        Lesson 1 document (source)
-│   └── ...
-├── scenes/
-│   ├── lesson01.pov        Scene file for Lesson 1
-│   └── ...
-├── renders/                Your rendered images appear here
-└── README.md
-```
+The GIF is saved to `renders/lesson02.gif`.
+Use `python3 make_gif.py --help` for options (scene name, frame rate, output file).
 
 ## Requirements
 
-- [POV-Ray 3.7](https://www.povray.org) (free)
-- [Visual Studio Code](https://code.visualstudio.com) (free)
-- VS Code extension: **POV-Ray 2** by Virtual Whirlwind
-  (`ext install virtual-whirlwind.vscode-povray2`)
+| Tool | Version | Where to get it |
+|---|---|---|
+| POV-Ray | 3.7 | https://www.povray.org (Windows) · `brew install povray` (macOS) |
+| VS Code | any recent | https://code.visualstudio.com |
+| POV-Ray 2 extension | any | VS Code Extensions panel, search *POV-Ray 2* |
+| Python + Pillow | 3.9+ | pre-installed on school machines · `pip install Pillow` if needed |

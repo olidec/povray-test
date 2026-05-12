@@ -1,6 +1,9 @@
+# Rendered output — large files, regenerated on demand
 renders/
-*.png
-*.gif
-*.pdf
 
+# macOS metadata
 .DS_Store
+
+# Python cache
+__pycache__/
+*.pyc

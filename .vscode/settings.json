@@ -1,0 +1,34 @@
+{
+  // ── POV-Ray output settings ──────────────────────────────────
+  // Rendered images are saved to the renders/ folder inside the project.
+  // The folder is created automatically on first render.
+  "povray.outputPath": "${workspaceFolder}/renders",
+  "povray.outputFormat": "png",
+  "povray.defaultWidth": 800,
+  "povray.defaultHeight": 600,
+
+  // Open the rendered image automatically after each render.
+  "povray.openImageAfterRender": true,
+
+  // ── Engine path ──────────────────────────────────────────────
+  // Set these to match your machine (see Setup Guide).
+  //
+  // Intel Mac:
+  //   enginePath  →  /usr/local/bin/povray
+  //   libraryPath →  /usr/local/share/povray-3.7/include
+  //
+  // Apple Silicon (M1/M2/M3/M4):
+  //   enginePath  →  /opt/homebrew/bin/povray
+  //   libraryPath →  /opt/homebrew/share/povray-3.7/include
+  //
+  // Not sure? Run  which povray  in the Terminal.
+  "povray.enginePath":  "/opt/homebrew/bin/povray",
+  "povray.libraryPath": "/opt/homebrew/share/povray-3.7/include",
+
+  // ── Editor comfort settings ──────────────────────────────────
+  "editor.tabSize": 2,
+  "files.associations": {
+    "*.pov": "povray",
+    "*.inc": "povray"
+  }
+}
