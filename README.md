@@ -1,6 +1,6 @@
 # Vectors in the Real World — Ray Tracing with POV-Ray
 
-Scene files and support scripts for the _Vectors in the Real World_ lesson sequence.
+Scene files and support scripts for the *Vectors in the Real World* lesson sequence.
 
 ## Repository layout
 
@@ -11,7 +11,7 @@ scenes/
   lesson02.ini      Animation render settings for lesson02.pov
   lesson03.pov      Lesson 3 starting scene — materials and textures
 
-renders/            Rendered images appear here (created automatically)
+renders/            Rendered still images appear here (created automatically)
 
 make_gif.py         Assembles lesson02 frames into an animated GIF
 ```
@@ -26,22 +26,23 @@ make_gif.py         Assembles lesson02 frames into an animated GIF
 
 ## Rendering an animation (Lesson 2)
 
-```bash
-# From the terminal, inside this folder:
-povray lesson02.ini
+Run these commands from the repo root:
 
-# Then assemble the frames into a GIF:
+```bash
+cd scenes
+povray lesson02.ini
+cd ..
 python3 make_gif.py
 ```
 
-The GIF is saved to `renders/lesson02.gif`.
+The GIF is saved to `scenes/lesson02.gif`.
 Use `python3 make_gif.py --help` for options (scene name, frame rate, output file).
 
 ## Requirements
 
-| Tool                | Version    | Where to get it                                                   |
-| ------------------- | ---------- | ----------------------------------------------------------------- |
-| POV-Ray             | 3.7        | https://www.povray.org (Windows) · `brew install povray` (macOS)  |
-| VS Code             | any recent | https://code.visualstudio.com (macOS only)                        |
-| POV-Ray 2 extension | any        | VS Code Extensions panel, search _POV-Ray 2_ (macOS only)         |
-| Python + Pillow     | 3.9+       | pre-installed on school machines · `pip install Pillow` if needed |
+| Tool | Version | Where to get it |
+|---|---|---|
+| POV-Ray | 3.7 | https://www.povray.org (Windows) · `brew install povray` (macOS) |
+| VS Code | any recent | https://code.visualstudio.com (macOS only) |
+| POV-Ray 2 extension | any | VS Code Extensions panel, search *POV-Ray 2* (macOS only) |
+| Python + Pillow | 3.9+ | pre-installed on school machines · `pip install Pillow` if needed |
